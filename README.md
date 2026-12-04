@@ -1,120 +1,78 @@
-# ⚡ Aadarsh Jha — Developer Portfolio
+# Aadarsh Jha Portfolio
 
-[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-8.0-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-FF0055?logo=framer&logoColor=white)](https://www.framer.com/motion/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-00f0ff.svg)](LICENSE)
+Personal developer portfolio for [Aadarsh Jha](https://github.com/sudo-aadarsh), live at [sudo-aadarsh.netlify.app](https://sudo-aadarsh.netlify.app/).
 
-A high-performance, reactive developer portfolio showcasing systems engineering, web apps, algorithms, and open-source projects. Built with **React 19**, **Vite**, **Tailwind CSS 4**, and **Framer Motion**.
+Built with React 19, Vite, Tailwind CSS 4, and Framer Motion using an olive sage (`#EDEED7`) palette.
 
-🔗 **Live Demo:** [https://sudo-aadarsh.netlify.app/](https://sudo-aadarsh.netlify.app/)
+## What is inside
 
----
+* **Projects showcase** that syncs repositories from the GitHub API with client side caching and a local fallback list when offline or rate limited.
+* **Interactive code snippet** card with syntax highlighting.
+* **About and skills** section covering systems programming, web tooling, and Linux.
+* **Contact form** wired to Formspree with validation and submission feedback.
 
-## ✨ Features
+## Stack
 
-- **Cyberpunk Terminal Boot Sequence:** Immersive Matrix rain effect, scanning lines, and glitch-revealed system initialization.
-- **Offline & Mobile-Resilient Projects Showcase:**
-  - Dynamically fetches repositories via GitHub API with automated client-side caching.
-  - Built-in curated fallback catalog ensuring 100% uptime on mobile devices, offline environments, or when GitHub API rate limits are reached.
-  - Context-aware photography matching for key projects.
-- **Interactive Code Snippets:** Live typewriter-animated syntax cards highlighting full-stack and systems architectures.
-- **Glassmorphic Cyberpunk Theme:** Neon Cyan glow effects, frosted glass surfaces, custom scrollbars, and fluid typography.
-- **Fully Responsive & Accessible:** Optimized layout tested across mobile viewports, tablets, and desktop displays.
-- **Functional Contact Gateway:** Direct email and Formspree integration with instant submission telemetry and error handling.
+| Area | Tools |
+| :--- | :--- |
+| UI | React 19, Tailwind CSS 4 |
+| Build | Vite 8, PostCSS |
+| Motion | Framer Motion 12 |
+| Icons | React Icons, Lucide React |
+| Linting | ESLint 10 |
 
----
+## Running locally
 
-## 🛠️ Tech Stack
+Requires Node.js 18 or newer and npm.
 
-| Domain | Technologies |
-|---|---|
-| **Framework & UI** | [React 19](https://react.dev/), [Tailwind CSS 4](https://tailwindcss.com/) |
-| **Tooling & Bundler** | [Vite 8](https://vitejs.dev/), [PostCSS](https://postcss.org/) |
-| **Motion & Animation** | [Framer Motion 12](https://www.framer.com/motion/) |
-| **Icons** | [React Icons](https://react-icons.github.io/react-icons/), [Lucide React](https://lucide.dev/) |
-| **Linting & Quality** | [ESLint 10](https://eslint.org/) with Flat Config |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Ensure you have **Node.js** (v18 or newer recommended) and **npm** installed:
+1. Clone the repository and install dependencies:
 
 ```bash
-node -v
-npm -v
+git clone https://github.com/sudo-aadarsh/project-1-Portfolio-.git
+cd project-1-Portfolio-
+npm install
 ```
 
-### Installation
+2. Optional: copy `.env.example` to `.env` and add your Formspree form ID:
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/sudo-aadarsh/project-1-Portfolio-.git
-   cd project-1-Portfolio-
-   ```
+```env
+VITE_FORMSPREE_ID=your_formspree_id_here
+```
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+3. Start the dev server at `http://localhost:3000`:
 
-3. **Configure environment variables (optional):**
-   ```bash
-   cp .env.example .env
-   ```
-   Add your Formspree form ID to `.env`:
-   ```env
-   VITE_FORMSPREE_ID=your_formspree_id_here
-   ```
+```bash
+npm run dev
+```
 
-4. **Start local development server:**
-   ```bash
-   npm run dev
-   ```
-   Visit [http://localhost:3000](http://localhost:3000) or check the printed network address to view on your mobile device.
+4. Build and preview for production:
 
-5. **Build for production:**
-   ```bash
-   npm run build
-   ```
+```bash
+npm run build
+npm run preview
+```
 
-6. **Preview production build locally:**
-   ```bash
-   npm run preview
-   ```
-
----
-
-## 📂 Project Structure
+## Project structure
 
 ```text
-├── public/                 # Static public assets (icons, resume, profile photo)
-├── src/
-│   ├── assets/             # Brand graphics and images
-│   ├── components/
-│   │   ├── Navbar.jsx      # Floating responsive navigation bar
-│   │   ├── Hero.jsx        # Landing hero with animated binary scrambler
-│   │   ├── CodeSnippet.jsx # Interactive syntax highlight cards
-│   │   ├── About.jsx       # Biography and skills grid
-│   │   ├── Projects.jsx    # Resilient projects grid with GitHub sync & cache
-│   │   ├── Contact.jsx     # Formspree contact form and social channels
-│   │   └── LoadingScreen.jsx # Terminal boot sequence & Matrix rain
-│   ├── App.jsx             # Main layout & section orchestration
-│   ├── index.css           # Global theme variables & Tailwind layer styling
-│   └── main.jsx            # Application entry point
-├── eslint.config.js        # ESLint flat configuration
-├── vite.config.js          # Vite config with React, Tailwind, and host exposure
-└── package.json            # Scripts and dependency specifications
+public/                 Static assets (icons, resume, profile photo)
+src/
+  assets/               Images and graphics
+  components/
+    Navbar.jsx          Floating navigation bar
+    Hero.jsx            Landing section and resume links
+    CodeSnippet.jsx     Syntax highlighted code card
+    About.jsx           Bio and skills grid
+    Projects.jsx        Project cards with GitHub sync and fallback data
+    Contact.jsx         Formspree contact form and social links
+  App.jsx               Page layout
+  index.css             Theme tokens and global styles
+  main.jsx              Entry point
+eslint.config.js        ESLint flat config
+vite.config.js          Vite config
+package.json            Scripts and dependencies
 ```
 
----
+## License
 
-## 📜 License
-
-Distributed under the [MIT License](LICENSE).
-
-Built with passion & precision by **[Aadarsh Jha](https://github.com/sudo-aadarsh)**.
+[MIT](LICENSE)
