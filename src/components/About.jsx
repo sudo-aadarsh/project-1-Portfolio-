@@ -95,14 +95,14 @@ const About = () => {
                 variants={itemVariants}
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 whileTap={{ scale: 1.1, rotate: 5 }}
-                className="aspect-square bg-[#F6F7E8]/75 rounded-2xl border border-[#5A633A]/15 flex flex-col items-center justify-center p-4 group hover:bg-[#5A633A]/10 active:bg-[#5A633A]/10 transition-colors shadow-sm"
+                className="aspect-square bg-[#F6F7E8]/85 rounded-2xl border border-[#5A633A]/20 flex flex-col items-center justify-center p-2.5 md:p-4 group hover:bg-[#5A633A]/15 active:bg-[#5A633A]/15 transition-colors shadow-sm"
               >
                 <img 
                   src={skill.icon} 
                   alt={skill.name} 
-                  className="w-10 h-10 md:w-12 md:h-12 object-contain group-hover:brightness-110 group-active:brightness-110 transition-all" 
+                  className="w-9 h-9 md:w-12 md:h-12 object-contain group-hover:brightness-110 group-active:brightness-110 transition-all" 
                 />
-                <span className="text-[8px] md:text-[10px] text-[#5A633A] group-hover:text-neon-cyan group-active:text-neon-cyan mt-2 font-bold uppercase tracking-tighter opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity text-center whitespace-nowrap overflow-hidden text-ellipsis w-full">
+                <span className="text-[9px] md:text-[11px] text-[#242817] group-hover:text-neon-cyan group-active:text-neon-cyan mt-2 font-bold uppercase tracking-tight transition-colors text-center whitespace-nowrap overflow-hidden text-ellipsis w-full">
                   {skill.name}
                 </span>
               </motion.div>
