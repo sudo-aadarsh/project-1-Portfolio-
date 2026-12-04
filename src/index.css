@@ -5,9 +5,9 @@
   line-height: 1.6;
   font-weight: 400;
 
-  color-scheme: dark;
-  color: #ccd6f6;
-  background-color: #020617;
+  color-scheme: light;
+  color: #242817;
+  background-color: #EDEED7;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -17,28 +17,36 @@
 
 body {
   margin: 0;
-  /* EXACT REFERENCE BACKGROUND: Layered Gradients */
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), #020617),
-              linear-gradient(
-                to right,
-                #002C3B,
-                #00506A,
-                #007AA0,
-                #00A7DA,
-                #6BD2FF,
-                #E0F5FF
-              );
-  background-attachment: fixed;
-  overflow-x: hidden;
+  background-color: #EDEED7;
+  overflow-x: clip;
   font-size: 13px;
   min-height: 100vh;
 }
 
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(42, 47, 27, 0.14), rgba(42, 47, 27, 0.28)),
+              linear-gradient(
+                to right,
+                #4E5633,
+                #6B7449,
+                #8C9565,
+                #B0B88C,
+                #D2D6B5,
+                #EDEED7
+              );
+  transform: translateZ(0);
+}
+
 @theme {
-  --color-neon-cyan: #00f0ff; /* Exact Reference Neon Cyan */
-  --color-dark-bg: #020617;
-  --color-dark-card: rgba(255, 255, 255, 0.05); /* Exact Reference Glassmorphism */
-  --color-border-cyan: rgba(0, 240, 255, 0.3);
+  --color-neon-cyan: #5A633A; /* #EDEED7 Olive-Sage Accent */
+  --color-dark-bg: #EDEED7;
+  --color-dark-card: rgba(237, 238, 215, 0.85);
+  --color-border-cyan: rgba(90, 99, 58, 0.3);
   --breakpoint-xs: 400px;
   --font-cursive: 'Caveat', 'Dancing Script', cursive;
   --font-sans: 'Space Grotesk', system-ui, sans-serif;
@@ -55,34 +63,34 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: #E0E2C6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #B0B88C;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00f0ff;
+  background: #5A633A;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .section-card {
-  @apply bg-dark-card backdrop-blur-[20px] border border-white/5 rounded-[48px] p-8 md:p-20 shadow-2xl;
+  @apply bg-[#EDEED7]/88 border border-[#5A633A]/20 rounded-[48px] p-8 md:p-20 shadow-[0_24px_64px_rgba(42,47,27,0.16)];
 }
 
 h1, h2, h3 {
-  color: #f8fafc;
+  color: #242817;
   letter-spacing: -0.02em;
 }
 
 p {
-  color: #94a3b8;
+  color: #495035;
   line-height: 1.6;
 }

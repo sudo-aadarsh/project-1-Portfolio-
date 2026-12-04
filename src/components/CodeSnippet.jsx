@@ -3,14 +3,14 @@ import { motion } from 'framer-motion';
 
 /* ── Syntax Highlighting Tokens (Vibrant & Legible) ─────────── */
 const TOKEN = {
-  keyword:  '#d8b4fe', // vibrant lavender/purple
-  type:     '#93c5fd', // bright sky blue
-  string:   '#86efac', // luminous neon mint
-  number:   '#fdba74', // warm radiant amber
-  comment:  '#7dd3fc', // bright legible cyan-sky
-  cyan:     '#00f0ff', // signature neon cyan
-  white:    '#f8fafc', // crisp white
-  operator: '#a5f3fc',
+  keyword:  '#EDEED7', // #EDEED7 cream
+  type:     '#C8CCA8', // soft olive-cream
+  string:   '#DFE2C1', // pale sage-cream
+  number:   '#D1C79E', // warm sand
+  comment:  '#7E8562', // muted olive
+  cyan:     '#B8C094', // luminous olive-sage
+  white:    '#F5F6E8', // warm ivory
+  operator: '#D2D6B5',
 };
 
 const SNIPPETS = [
@@ -94,7 +94,7 @@ function SquareSnippetCard({ snippet, delay }) {
       className="w-full max-w-[310px] xs:max-w-[325px] sm:max-w-[340px] md:max-w-[350px] aspect-square mx-auto flex flex-col"
     >
       <div
-        className="w-full h-full rounded-2xl border border-neon-cyan/35 bg-gradient-to-b from-[#0f2847]/75 via-[#0a1e36]/80 to-[#061426]/85 backdrop-blur-xl flex flex-col overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.4),0_0_25px_rgba(0,240,255,0.12)] hover:border-neon-cyan/60 hover:shadow-[0_0_35px_rgba(0,240,255,0.22)] transition-all duration-500 relative group"
+        className="w-full h-full rounded-2xl border border-[#5A633A]/35 bg-gradient-to-b from-[#2A2E1B] via-[#212515] to-[#181B0F] flex flex-col overflow-hidden shadow-[0_12px_36px_rgba(42,47,27,0.2)] hover:border-[#5A633A]/60 transition-all duration-500 relative group"
       >
         {/* Subtle Cyber Corner Accents */}
         <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-neon-cyan/50 pointer-events-none rounded-tl-2xl"></div>
@@ -109,14 +109,14 @@ function SquareSnippetCard({ snippet, delay }) {
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-red-400 inline-block shadow-[0_0_6px_rgba(248,113,113,0.5)]" />
             <span className="w-2.5 h-2.5 rounded-full bg-amber-300 inline-block shadow-[0_0_6px_rgba(252,211,77,0.5)]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-neon-cyan inline-block shadow-[0_0_6px_rgba(0,240,255,0.7)]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-neon-cyan inline-block shadow-[0_0_6px_rgba(163,184,168,0.7)]" />
             <span className="ml-2 font-mono text-[11px] text-neon-cyan/85 font-medium tracking-tight">
               {snippet.filename}
             </span>
           </div>
 
           <span
-            className="font-mono text-[9px] px-2 py-0.5 rounded-md bg-neon-cyan/15 border border-neon-cyan/30 text-neon-cyan font-semibold tracking-wider uppercase shadow-[0_0_8px_rgba(0,240,255,0.2)]"
+            className="font-mono text-[9px] px-2 py-0.5 rounded-md bg-neon-cyan/15 border border-neon-cyan/30 text-neon-cyan font-semibold tracking-wider uppercase shadow-[0_0_8px_rgba(163,184,168,0.2)]"
           >
             {snippet.lang}
           </span>
@@ -148,7 +148,7 @@ function SquareSnippetCard({ snippet, delay }) {
 
               {/* Blinking cursor */}
               {visibleCount < snippet.lines.length && (
-                <span className="inline-block w-1.5 h-3 bg-neon-cyan animate-pulse shadow-[0_0_8px_#00f0ff]" />
+                <span className="inline-block w-1.5 h-3 bg-neon-cyan animate-pulse shadow-[0_0_8px_#A3B8A8]" />
               )}
             </div>
           </div>

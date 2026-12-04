@@ -41,7 +41,7 @@ const About = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">About Me</h2>
+          <h2 className="text-3xl md:text-5xl font-bold text-[#242817] mb-4">About Me</h2>
           <div className="w-16 h-1 bg-neon-cyan mx-auto rounded-full"></div>
         </motion.div>
 
@@ -53,13 +53,13 @@ const About = () => {
             viewport={{ once: true }}
           >
             <div className="space-y-4 mb-10 text-left">
-              <p className="font-cursive text-2xl md:text-3xl text-slate-100 leading-relaxed tracking-wide">
+              <p className="font-cursive text-2xl md:text-3xl text-[#242817] leading-relaxed tracking-wide">
                 I'm <span className="text-neon-cyan font-bold text-3xl md:text-4xl">Aadarsh Jha</span>, a developer passionate about crafting intelligent web experiences, robust architectures, and low-level systems.
               </p>
-              <p className="font-cursive text-xl md:text-2xl text-slate-300 leading-relaxed tracking-wide">
+              <p className="font-cursive text-xl md:text-2xl text-[#3C4227] leading-relaxed tracking-wide">
                 Deeply fascinated by operating systems and the Linux ecosystem — I love trying different OS architectures, distro hopping, and exploring system internals to see how kernels and environments tick. I use Arch btw.
               </p>
-              <p className="font-cursive text-xl md:text-2xl text-slate-400 leading-relaxed tracking-wide">
+              <p className="font-cursive text-xl md:text-2xl text-[#545C39] leading-relaxed tracking-wide">
                 When I'm not shipping features or experimenting with different Linux distros, I'm building modern web tools, diving into open-source, and turning creative ideas into reality.
               </p>
             </div>
@@ -71,11 +71,11 @@ const About = () => {
               ].map((stat, i) => (
                 <motion.div
                   key={i}
-                  whileHover={{ y: -5, borderColor: 'rgba(0, 240, 255, 0.3)' }}
-                  className="bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/5 transition-colors"
+                  whileHover={{ y: -5, borderColor: 'rgba(90, 99, 58, 0.35)' }}
+                  className="bg-[#F6F7E8]/75 p-6 rounded-2xl border border-[#5A633A]/15 transition-colors shadow-sm"
                 >
                   <h3 className="text-2xl md:text-3xl font-black text-neon-cyan mb-1">{stat.count}</h3>
-                  <p className="text-gray-500 text-[10px] font-bold uppercase tracking-widest">{stat.label}</p>
+                  <p className="text-[#5A633A] text-[10px] font-bold uppercase tracking-widest">{stat.label}</p>
                 </motion.div>
               ))}
             </div>
@@ -95,14 +95,14 @@ const About = () => {
                 variants={itemVariants}
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 whileTap={{ scale: 1.1, rotate: 5 }}
-                className="aspect-square bg-white/5 rounded-2xl border border-white/5 flex flex-col items-center justify-center p-4 group hover:bg-neon-cyan/10 active:bg-neon-cyan/10 transition-colors"
+                className="aspect-square bg-[#F6F7E8]/75 rounded-2xl border border-[#5A633A]/15 flex flex-col items-center justify-center p-4 group hover:bg-[#5A633A]/10 active:bg-[#5A633A]/10 transition-colors shadow-sm"
               >
                 <img 
                   src={skill.icon} 
                   alt={skill.name} 
                   className="w-10 h-10 md:w-12 md:h-12 object-contain group-hover:brightness-110 group-active:brightness-110 transition-all" 
                 />
-                <span className="text-[8px] md:text-[10px] text-gray-500 group-hover:text-neon-cyan group-active:text-neon-cyan mt-2 font-bold uppercase tracking-tighter opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity text-center whitespace-nowrap overflow-hidden text-ellipsis w-full">
+                <span className="text-[8px] md:text-[10px] text-[#5A633A] group-hover:text-neon-cyan group-active:text-neon-cyan mt-2 font-bold uppercase tracking-tighter opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity text-center whitespace-nowrap overflow-hidden text-ellipsis w-full">
                   {skill.name}
                 </span>
               </motion.div>

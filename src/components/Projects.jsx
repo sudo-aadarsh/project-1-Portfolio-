@@ -450,12 +450,12 @@ const ProjectCard = ({ project, index }) => {
       transition={{ duration: 0.6, delay: (index % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
       viewport={{ once: true, amount: 0.05 }}
       whileHover={{ y: -6 }}
-      className="bg-dark-card/40 rounded-2xl overflow-hidden border border-white/5 hover:border-neon-cyan/40 transition-all group flex flex-col h-full shadow-lg hover:shadow-[0_12px_32px_rgba(0,240,255,0.12)]"
+      className="bg-[#F6F7E8]/75 rounded-2xl overflow-hidden border border-[#5A633A]/15 hover:border-neon-cyan/50 transition-all group flex flex-col h-full shadow-[0_10px_30px_rgba(42,47,27,0.06)] hover:shadow-[0_14px_34px_rgba(90,99,58,0.16)]"
     >
       <div className="h-48 overflow-hidden relative bg-dark-bg/90">
         {project.category && (
           <div className="absolute top-3 left-3 z-20 pointer-events-none">
-            <span className="px-2.5 py-1 rounded-md text-[9px] font-black uppercase tracking-wider bg-black/80 backdrop-blur-md text-neon-cyan border border-neon-cyan/30 shadow-lg">
+            <span className="px-2.5 py-1 rounded-md text-[9px] font-black uppercase tracking-wider bg-[#EDEED7]/95 text-neon-cyan border border-neon-cyan/30 shadow-sm">
               {project.category}
             </span>
           </div>
@@ -470,7 +470,7 @@ const ProjectCard = ({ project, index }) => {
               loading="lazy"
               onError={() => setImageError(true)}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/25 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#EDEED7] via-[#EDEED7]/25 to-transparent pointer-events-none" />
           </>
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-dark-card to-dark-bg relative overflow-hidden group-hover:scale-105 transition-transform duration-700">
@@ -481,15 +481,15 @@ const ProjectCard = ({ project, index }) => {
               <div className="w-10 h-10 rounded-full bg-neon-cyan/10 border border-neon-cyan/20 flex items-center justify-center mb-2">
                 <FaCode size={18} className="text-neon-cyan" />
               </div>
-              <h4 className="text-xs font-bold text-white/90 line-clamp-1 px-4">{project.title}</h4>
-              <p className="text-[10px] text-gray-400 line-clamp-1 mt-1">{project.description}</p>
+              <h4 className="text-xs font-bold text-[#242817] line-clamp-1 px-4">{project.title}</h4>
+              <p className="text-[10px] text-[#5A633A] line-clamp-1 mt-1">{project.description}</p>
             </div>
             <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-neon-cyan/30 to-transparent"></div>
           </div>
         )}
 
         {/* Hover action overlay with pointer-events handling for touch devices */}
-        <div className="absolute inset-0 bg-dark-bg/65 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-4 z-20 backdrop-blur-[2px] pointer-events-none group-hover:pointer-events-auto">
+        <div className="absolute inset-0 bg-[#242817]/50 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-4 z-20 backdrop-blur-[2px] pointer-events-none group-hover:pointer-events-auto">
           <motion.a 
             whileHover={{ scale: 1.1, y: -2 }}
             whileTap={{ scale: 0.9 }}
@@ -497,7 +497,7 @@ const ProjectCard = ({ project, index }) => {
             target="_blank" 
             rel="noopener noreferrer" 
             aria-label="View source code on GitHub"
-            className="p-2.5 bg-white rounded-full text-black hover:bg-neon-cyan transition-colors shadow-lg"
+            className="p-2.5 bg-[#EDEED7] rounded-full text-[#242817] hover:bg-neon-cyan hover:text-[#FAFBF2] transition-colors shadow-lg"
           >
             <FaGithub size={18} />
           </motion.a>
@@ -508,7 +508,7 @@ const ProjectCard = ({ project, index }) => {
             target="_blank" 
             rel="noopener noreferrer" 
             aria-label="View project demo"
-            className="p-2.5 bg-white rounded-full text-black hover:bg-neon-cyan transition-colors shadow-lg"
+            className="p-2.5 bg-[#EDEED7] rounded-full text-[#242817] hover:bg-neon-cyan hover:text-[#FAFBF2] transition-colors shadow-lg"
           >
             <FaExternalLinkAlt size={18} />
           </motion.a>
@@ -516,7 +516,7 @@ const ProjectCard = ({ project, index }) => {
       </div>
 
       <div className="p-5 sm:p-6 flex flex-col flex-grow">
-        <h3 className="text-lg font-bold mb-2 group-hover:text-neon-cyan transition-colors line-clamp-1 tracking-tight text-white">{project.title}</h3>
+        <h3 className="text-lg font-bold mb-2 group-hover:text-neon-cyan transition-colors line-clamp-1 tracking-tight text-[#242817]">{project.title}</h3>
         <p className="text-xs opacity-65 mb-4 line-clamp-2 leading-relaxed min-h-[34px]">{project.description}</p>
         
         <div className="mt-auto">
@@ -528,12 +528,12 @@ const ProjectCard = ({ project, index }) => {
             ))}
           </div>
 
-          <div className="flex justify-between items-center pt-3.5 border-t border-white/5">
+          <div className="flex justify-between items-center pt-3.5 border-t border-[#5A633A]/15">
             <a 
               href={project.github} 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-slate-300 hover:text-neon-cyan transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-widest py-1"
+              className="text-[#495035] hover:text-neon-cyan transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-widest py-1"
             >
               <FaGithub size={14} /> Code
             </a>
@@ -541,7 +541,7 @@ const ProjectCard = ({ project, index }) => {
               href={project.demo} 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-slate-300 hover:text-neon-cyan transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-widest py-1"
+              className="text-[#495035] hover:text-neon-cyan transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-widest py-1"
             >
               <FaExternalLinkAlt size={14} /> View
             </a>
@@ -685,20 +685,20 @@ const Projects = () => {
             >
               {visibleCount < projects.length && (
                 <motion.button 
-                  whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(0, 240, 255, 0.15)" }}
+                  whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(90, 99, 58, 0.15)" }}
                   whileTap={{ scale: 0.95 }}
                   onClick={showMore}
-                  className="px-8 py-3.5 rounded-xl border border-neon-cyan/40 bg-neon-cyan/5 backdrop-blur-md text-neon-cyan hover:border-neon-cyan transition-all text-xs font-black tracking-widest uppercase shadow-[0_0_20px_rgba(0,240,255,0.1)] cursor-pointer"
+                  className="px-8 py-3.5 rounded-xl border border-neon-cyan/40 bg-neon-cyan/5 text-neon-cyan hover:border-neon-cyan transition-all text-xs font-black tracking-widest uppercase shadow-[0_6px_18px_rgba(90,99,58,0.1)] cursor-pointer"
                 >
                   Explore More
                 </motion.button>
               )}
               {visibleCount > 6 && (
                 <motion.button 
-                  whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(255,255,255,0.1)" }}
+                  whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(255,255,255,0.85)" }}
                   whileTap={{ scale: 0.95 }}
                   onClick={showLess}
-                  className="px-8 py-3.5 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md text-white/60 hover:text-white transition-all text-xs font-black tracking-widest uppercase cursor-pointer"
+                  className="px-8 py-3.5 rounded-xl border border-[#5A633A]/20 bg-[#F6F7E8]/75 text-[#495035] hover:text-[#242817] transition-all text-xs font-black tracking-widest uppercase cursor-pointer"
                 >
                   Show Less
                 </motion.button>

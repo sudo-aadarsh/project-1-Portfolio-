@@ -66,7 +66,7 @@ const Hero = () => {
   return (
     <section id="home" className="min-h-[85vh] flex items-center justify-center relative overflow-hidden pt-20 pb-12 md:py-12">
       {/* Static Background Glow for Stability */}
-      <div className="absolute right-[-5%] top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-neon-cyan/5 rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="absolute right-[-5%] top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(90,99,58,0.12)_0%,transparent_70%)] rounded-full pointer-events-none"></div>
       
       <div className="max-w-6xl w-full grid md:grid-cols-2 gap-10 lg:gap-16 items-center relative z-10 px-0 md:px-6">
         <motion.div
@@ -75,12 +75,12 @@ const Hero = () => {
           animate="visible"
           className="order-1 md:order-1 text-center md:text-left flex flex-col items-center md:items-start px-5 md:px-0"
         >
-          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-neon-cyan text-[9px] md:text-[10px] font-bold mb-5 tracking-widest uppercase">
+          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5A633A]/10 border border-[#5A633A]/20 text-neon-cyan text-[9px] md:text-[10px] font-bold mb-5 tracking-widest uppercase">
             <span className="w-1.5 h-1.5 bg-neon-cyan rounded-full animate-pulse"></span>
             "Avoid or just undertake it"
           </motion.div>
           
-          <motion.h1 variants={itemVariants} className="font-cursive w-full text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-3 leading-tight flex flex-wrap items-center justify-center md:justify-start">
+          <motion.h1 variants={itemVariants} className="font-cursive w-full text-4xl md:text-6xl lg:text-7xl font-extrabold text-[#242817] mb-3 leading-tight flex flex-wrap items-center justify-center md:justify-start">
             <span className="mr-3">Hi, I'm</span>
             <motion.span
               initial={{ opacity: 0, y: 30, scale: 0.8 }}
@@ -88,44 +88,44 @@ const Hero = () => {
               transition={{ type: "spring", stiffness: 150, damping: 10, delay: 0.8 }}
               className="inline-block"
             >
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan to-white inline-block rotate-1">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5A633A] to-[#2E341C] inline-block rotate-1">
                 {binaryName}
               </span>
             </motion.span>
           </motion.h1>
           
-          <motion.p variants={itemVariants} className="w-full text-xs md:text-sm text-slate-400 mb-7 leading-relaxed">
+          <motion.p variants={itemVariants} className="w-full text-xs md:text-sm text-[#495035] mb-7 leading-relaxed">
             I craft high-performance, visually stunning web experiences. Focused on system design and modern frontend architectures.
           </motion.p>
           
           <motion.div variants={itemVariants} className="flex flex-row flex-wrap gap-3 justify-center md:justify-start w-full">
             <motion.button 
-              whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(0, 240, 255, 0.9)" }}
+              whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(74, 82, 47, 1)" }}
               whileTap={{ scale: 0.98 }}
               onClick={scrollToProjects}
-              className="px-6 py-3 rounded-xl bg-neon-cyan/80 backdrop-blur-md text-black transition-all duration-300 text-xs font-black shadow-[0_0_20px_rgba(0,240,255,0.2)] border border-white/10"
+              className="px-6 py-3 rounded-xl bg-neon-cyan text-[#FAFBF2] transition-all duration-300 text-xs font-black shadow-[0_8px_20px_rgba(90,99,58,0.25)] border border-[#5A633A]/20"
             >
               VIEW MY WORK
             </motion.button>
             
             <motion.div 
-              whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(255,255,255,0.1)" }}
-              className="flex rounded-xl border border-white/20 bg-white/5 backdrop-blur-md text-white transition-all shadow-lg overflow-hidden"
+              whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(255,255,255,0.85)" }}
+              className="flex rounded-xl border border-[#5A633A]/25 bg-[#F6F7E8]/75 text-[#242817] transition-all shadow-sm overflow-hidden"
             >
               <a 
                 href="/My_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3 text-xs font-bold hover:bg-white/10 transition-colors flex items-center justify-center"
+                className="px-5 py-3 text-xs font-bold hover:bg-[#5A633A]/10 transition-colors flex items-center justify-center"
               >
                 VIEW RESUME
               </a>
-              <div className="w-[1px] bg-white/20 my-2"></div>
+              <div className="w-[1px] bg-[#5A633A]/20 my-2"></div>
               <a 
                 href="/My_Resume.pdf"
                 download="My_Resume.pdf"
                 title="Download PDF"
-                className="px-4 py-3 text-xs font-bold hover:bg-white/10 transition-colors flex items-center justify-center"
+                className="px-4 py-3 text-xs font-bold hover:bg-[#5A633A]/10 transition-colors flex items-center justify-center"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
               </a>
@@ -175,7 +175,7 @@ const Hero = () => {
                 title={label}
                 whileHover={{ scale: 1.12, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="w-11 h-11 rounded-xl flex items-center justify-center border border-white/10 bg-white/5 backdrop-blur-md text-slate-300 hover:text-neon-cyan hover:border-neon-cyan/40 hover:bg-neon-cyan/10 hover:shadow-[0_0_18px_rgba(0,240,255,0.25)] transition-all duration-300 cursor-pointer"
+                className="w-11 h-11 rounded-xl flex items-center justify-center border border-[#5A633A]/20 bg-[#F6F7E8]/75 text-[#495035] hover:text-neon-cyan hover:border-neon-cyan/50 hover:bg-[#5A633A]/10 hover:shadow-[0_6px_16px_rgba(90,99,58,0.18)] transition-all duration-300 cursor-pointer"
               >
                 {icon}
               </motion.a>
@@ -197,7 +197,7 @@ const Hero = () => {
             {/* Elegant Aura */}
             <div className="absolute -inset-2 bg-neon-cyan/5 rounded-[30px] md:rounded-[40px] blur-[15px] group-hover:bg-neon-cyan/10 transition-all duration-700"></div>
             
-            <div className="relative z-10 w-full h-full rounded-[30px] md:rounded-[40px] border border-white/10 overflow-hidden shadow-xl bg-dark-card/30 backdrop-blur-md">
+            <div className="relative z-10 w-full h-full rounded-[30px] md:rounded-[40px] border border-[#5A633A]/20 overflow-hidden shadow-xl bg-[#EDEED7]/60">
               <img 
                 src="/profile.jpg" 
                 alt="Aadarsh Jha" 
