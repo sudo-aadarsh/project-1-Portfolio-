@@ -56,13 +56,13 @@ const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm">
-      <div className="container flex items-center justify-between py-5">
-        <a href="#home" onClick={(e) => handleNavClick(e, NAV_ITEMS[0])} className="wordmark no-underline">
+      <div className="container flex items-center justify-between gap-4 py-4 md:py-5">
+        <a href="#home" onClick={(e) => handleNavClick(e, NAV_ITEMS[0])} className="wordmark no-underline shrink-0">
           <span>Aadarsh</span>
           <span className="font-normal text-muted">Jha</span>
         </a>
 
-        <nav aria-label="Primary" className="flex items-center gap-6 sm:gap-8">
+        <nav aria-label="Primary" className="flex items-center gap-3.5 sm:gap-8">
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -70,7 +70,7 @@ const Navbar = () => {
                 key={item.id}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item)}
-                className={`text-sm font-medium no-underline pb-1 transition-colors border-b-2 ${
+                className={`text-xs sm:text-sm font-medium no-underline pb-1 transition-colors border-b-2 whitespace-nowrap ${
                   isActive
                     ? 'text-ink border-mark'
                     : 'text-muted border-transparent hover:text-ink'

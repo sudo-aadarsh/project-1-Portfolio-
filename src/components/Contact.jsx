@@ -88,33 +88,6 @@ const Contact = () => {
               </div>
             </div>
           </div>
-
-          <div className="mt-10 pt-6 border-t border-rule flex items-center gap-6 text-sm text-muted">
-            <a
-              href="https://github.com/sudo-aadarsh"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-mark transition-colors"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/aadarsh-jha-b87a6b26b/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-mark transition-colors"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://www.instagram.com/im_adars_h/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-mark transition-colors"
-            >
-              Instagram
-            </a>
-          </div>
         </div>
 
         <div className="lg:col-span-7 bg-paper-2 rounded-card p-8 md:p-12">

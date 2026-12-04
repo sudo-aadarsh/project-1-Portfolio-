@@ -55,7 +55,7 @@ const Hero = () => {
             I build fast web applications focused on system design and frontend architecture.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 mb-10">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={scrollToProjects}
@@ -80,33 +80,6 @@ const Hero = () => {
               className="btn btn--secondary no-underline"
             >
               Download PDF
-            </a>
-          </div>
-
-          <div className="flex items-center gap-6 text-sm text-muted">
-            <a
-              href="https://github.com/sudo-aadarsh"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-mark transition-colors"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/aadarsh-jha-b87a6b26b/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-mark transition-colors"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://www.instagram.com/im_adars_h/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-mark transition-colors"
-            >
-              Instagram
             </a>
           </div>
         </div>

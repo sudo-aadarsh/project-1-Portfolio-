@@ -2,10 +2,16 @@
  * hero: Index · nav: banner over a retracting bar · footer: statement · imagery: photographs · signature: olive-sage field code sheet
  * axes: light/grotesk-sans/warm · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V4 · weakest: S, generic developer bio; led with real systems code sheet and portrait index */
-/* Hallmark · dropped {href}, {social.link} · unrolled mapped social links directly into JSX with identical destinations */
+/* Hallmark · dropped {href}, {social.link}, hero/contact social links · user requested removing GitHub, LinkedIn, and Instagram links from hero and contact sections */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 64px;
+  }
+}
 
 .btn {
   display: inline-flex;
