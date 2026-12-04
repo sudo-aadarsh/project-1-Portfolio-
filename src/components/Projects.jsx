@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { FaGithub, FaExternalLinkAlt, FaCode } from 'react-icons/fa';
 
 const PROJECT_CONFIG = {
@@ -444,111 +443,68 @@ const ProjectCard = ({ project, index }) => {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: (index % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      viewport={{ once: true, amount: 0.05 }}
-      whileHover={{ y: -6 }}
-      className="bg-[#F6F7E8]/75 rounded-2xl overflow-hidden border border-[#5A633A]/15 hover:border-neon-cyan/50 transition-all group flex flex-col h-full shadow-[0_10px_30px_rgba(42,47,27,0.06)] hover:shadow-[0_14px_34px_rgba(90,99,58,0.16)]"
-    >
-      <div className="h-48 overflow-hidden relative bg-dark-bg/90">
-        {project.category && (
-          <div className="absolute top-3 left-3 z-20 pointer-events-none">
-            <span className="px-2.5 py-1 rounded-md text-[9px] font-black uppercase tracking-wider bg-[#EDEED7]/95 text-neon-cyan border border-neon-cyan/30 shadow-sm">
-              {project.category}
-            </span>
-          </div>
-        )}
-
+    <article className="bg-paper-2 rounded-card overflow-hidden flex flex-col h-full min-w-0">
+      <div className="h-48 overflow-hidden relative bg-paper-3">
         {project.image && !imageError ? (
-          <>
-            <img 
-              src={project.image} 
-              alt={project.title} 
-              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out brightness-[0.92] group-hover:brightness-105 contrast-[1.08]"
-              loading="lazy"
-              onError={() => setImageError(true)}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#EDEED7] via-[#EDEED7]/25 to-transparent pointer-events-none" />
-          </>
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : undefined}
+            onError={() => setImageError(true)}
+          />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-dark-card to-dark-bg relative overflow-hidden group-hover:scale-105 transition-transform duration-700">
-            <div className="absolute -right-4 -top-4 opacity-[0.05] rotate-12">
-               <FaCode size={120} />
-            </div>
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-10 h-10 rounded-full bg-neon-cyan/10 border border-neon-cyan/20 flex items-center justify-center mb-2">
-                <FaCode size={18} className="text-neon-cyan" />
-              </div>
-              <h4 className="text-xs font-bold text-[#242817] line-clamp-1 px-4">{project.title}</h4>
-              <p className="text-[10px] text-[#5A633A] line-clamp-1 mt-1">{project.description}</p>
-            </div>
-            <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-neon-cyan/30 to-transparent"></div>
+          <div className="w-full h-full flex flex-col items-start justify-end p-5 bg-paper-3">
+            <FaCode size={20} className="text-muted mb-2" aria-hidden="true" />
+            <h4 className="text-sm font-display font-bold text-ink line-clamp-1">{project.title}</h4>
           </div>
         )}
-
-        {/* Hover action overlay with pointer-events handling for touch devices */}
-        <div className="absolute inset-0 bg-[#242817]/50 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-4 z-20 backdrop-blur-[2px] pointer-events-none group-hover:pointer-events-auto">
-          <motion.a 
-            whileHover={{ scale: 1.1, y: -2 }}
-            whileTap={{ scale: 0.9 }}
-            href={project.github} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            aria-label="View source code on GitHub"
-            className="p-2.5 bg-[#EDEED7] rounded-full text-[#242817] hover:bg-neon-cyan hover:text-[#FAFBF2] transition-colors shadow-lg"
-          >
-            <FaGithub size={18} />
-          </motion.a>
-          <motion.a 
-            whileHover={{ scale: 1.1, y: -2 }}
-            whileTap={{ scale: 0.9 }}
-            href={project.demo} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            aria-label="View project demo"
-            className="p-2.5 bg-[#EDEED7] rounded-full text-[#242817] hover:bg-neon-cyan hover:text-[#FAFBF2] transition-colors shadow-lg"
-          >
-            <FaExternalLinkAlt size={18} />
-          </motion.a>
-        </div>
       </div>
 
-      <div className="p-5 sm:p-6 flex flex-col flex-grow">
-        <h3 className="text-lg font-bold mb-2 group-hover:text-neon-cyan transition-colors line-clamp-1 tracking-tight text-[#242817]">{project.title}</h3>
-        <p className="text-xs opacity-65 mb-4 line-clamp-2 leading-relaxed min-h-[34px]">{project.description}</p>
-        
+      <div className="p-6 flex flex-col flex-grow">
+        <div className="flex items-baseline justify-between gap-2 mb-2">
+          <h3 className="text-xl font-display font-bold text-ink line-clamp-1">
+            {project.title}
+          </h3>
+          {project.category && (
+            <span className="text-xs text-muted shrink-0">
+              {project.category}
+            </span>
+          )}
+        </div>
+        <p className="text-sm text-ink-2 mb-5 line-clamp-2 leading-relaxed min-h-[42px]">
+          {project.description}
+        </p>
+
         <div className="mt-auto">
-          <div className="flex flex-wrap gap-1.5 mb-4">
+          <div className="flex flex-wrap gap-3 mb-5 text-xs text-muted">
             {(project.tags || []).slice(0, 3).map((tag, i) => (
-              <span key={i} className="px-2.5 py-0.5 bg-neon-cyan/5 rounded-full text-[10px] text-neon-cyan border border-neon-cyan/15 font-bold uppercase tracking-tight">
-                {tag}
-              </span>
+              <span key={i}>{tag}</span>
             ))}
           </div>
 
-          <div className="flex justify-between items-center pt-3.5 border-t border-[#5A633A]/15">
-            <a 
-              href={project.github} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="text-[#495035] hover:text-neon-cyan transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-widest py-1"
+          <div className="flex justify-between items-center pt-4 border-t border-rule">
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-ink hover:text-mark transition-colors inline-flex items-center gap-2 no-underline"
             >
-              <FaGithub size={14} /> Code
+              <FaGithub size={14} aria-hidden="true" /> Source
             </a>
-            <a 
-              href={project.demo} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="text-[#495035] hover:text-neon-cyan transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-widest py-1"
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-ink hover:text-mark transition-colors inline-flex items-center gap-2 no-underline"
             >
-              <FaExternalLinkAlt size={14} /> View
+              <FaExternalLinkAlt size={12} aria-hidden="true" /> Live
             </a>
           </div>
         </div>
       </div>
-    </motion.div>
+    </article>
   );
 };
 
@@ -650,62 +606,44 @@ const Projects = () => {
   };
 
   return (
-    <section id="project" className="py-10">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true, amount: 0.05 }}
-        className="text-center mb-12 md:mb-16"
-      >
-        <h2 className="text-3xl md:text-5xl font-bold mb-4">My Projects</h2>
-        <div className="w-16 h-1 bg-neon-cyan mx-auto rounded-full"></div>
-      </motion.div>
+    <section id="project" className="py-20 md:py-28">
+      <div className="mb-12">
+        <h2 className="font-display font-bold text-ink">Selected projects</h2>
+      </div>
 
       {loading && projects.length === 0 ? (
-        <div className="flex justify-center py-20">
-          <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-neon-cyan"></div>
-        </div>
+        <div className="py-16 text-sm text-muted">Loading projects…</div>
       ) : (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            <AnimatePresence mode="popLayout">
-              {projects.slice(0, visibleCount).map((project, index) => (
-                <ProjectCard key={project.originalName} project={project} index={index % 3} />
-              ))}
-            </AnimatePresence>
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {projects.slice(0, visibleCount).map((project, index) => (
+              <ProjectCard key={project.originalName} project={project} index={index} />
+            ))}
           </div>
 
           {projects.length > 6 && (
-            <motion.div 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.05 }}
-              className="mt-12 md:mt-16 text-center flex justify-center gap-4"
-            >
+            <div className="mt-12 flex items-center gap-4">
               {visibleCount < projects.length && (
-                <motion.button 
-                  whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(90, 99, 58, 0.15)" }}
-                  whileTap={{ scale: 0.95 }}
+                <button
+                  type="button"
                   onClick={showMore}
-                  className="px-8 py-3.5 rounded-xl border border-neon-cyan/40 bg-neon-cyan/5 text-neon-cyan hover:border-neon-cyan transition-all text-xs font-black tracking-widest uppercase shadow-[0_6px_18px_rgba(90,99,58,0.1)] cursor-pointer"
+                  className="btn btn--secondary"
                 >
-                  Explore More
-                </motion.button>
+                  Explore more
+                </button>
               )}
               {visibleCount > 6 && (
-                <motion.button 
-                  whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(255,255,255,0.85)" }}
-                  whileTap={{ scale: 0.95 }}
+                <button
+                  type="button"
                   onClick={showLess}
-                  className="px-8 py-3.5 rounded-xl border border-[#5A633A]/20 bg-[#F6F7E8]/75 text-[#495035] hover:text-[#242817] transition-all text-xs font-black tracking-widest uppercase cursor-pointer"
+                  className="btn btn--secondary"
                 >
-                  Show Less
-                </motion.button>
+                  Show less
+                </button>
               )}
-            </motion.div>
+            </div>
           )}
-        </div>
+        </>
       )}
     </section>
   );

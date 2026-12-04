@@ -1,16 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-
-/* ── Syntax Highlighting Tokens (Vibrant & Legible) ─────────── */
 const TOKEN = {
-  keyword:  '#EDEED7', // #EDEED7 cream
-  type:     '#C8CCA8', // soft olive-cream
-  string:   '#DFE2C1', // pale sage-cream
-  number:   '#D1C79E', // warm sand
-  comment:  '#7E8562', // muted olive
-  cyan:     '#B8C094', // luminous olive-sage
-  white:    '#F5F6E8', // warm ivory
-  operator: '#D2D6B5',
+  keyword:  'var(--color-field-ink)',
+  type:     'var(--color-paper-2)',
+  string:   'var(--color-paper)',
+  number:   'var(--color-paper-3)',
+  comment:  'color-mix(in oklab, var(--color-field-ink) 62%, transparent)',
+  cyan:     'var(--color-paper)',
+  white:    'var(--color-field-ink)',
+  operator: 'var(--color-paper-2)',
 };
 
 const SNIPPETS = [
@@ -26,7 +22,7 @@ const SNIPPETS = [
       [{ t: 'white', v: '    stack = [' }, { t: 'string', v: '"React"' }, { t: 'white', v: ', ' }, { t: 'string', v: '"Python"' }, { t: 'white', v: ']' }],
       [{ t: 'white', v: '    repos = ' }, { t: 'number', v: '24' }],
       [{ t: 'white', v: '    motto = ' }, { t: 'string', v: '"Undertake it."' }],
-      [{ t: 'white', v: '    status = ' }, { t: 'string', v: '"Building 🚀"' }],
+      [{ t: 'white', v: '    status = ' }, { t: 'string', v: '"Building"' }],
     ],
   },
   {
@@ -39,8 +35,7 @@ const SNIPPETS = [
       [{ t: 'type', v: '  alias' }, { t: 'white', v: ': ' }, { t: 'string', v: '"sudo-aadarsh"' }, { t: 'white', v: ',' }],
       [{ t: 'type', v: '  exp' }, { t: 'white', v: ': ' }, { t: 'string', v: '"2+ Years"' }, { t: 'white', v: ',' }],
       [{ t: 'type', v: '  projects' }, { t: 'white', v: ': ' }, { t: 'number', v: '20' }, { t: 'white', v: ',' }],
-      [{ t: 'type', v: '  passions' }, { t: 'white', v: ': [' }, { t: 'string', v: '"AI"' }, { t: 'white', v: ', ' }, { t: 'string', v: '"Modern UI"' }, { t: 'white', v: '],' }],
-      [{ t: 'type', v: '  mode' }, { t: 'white', v: ': ' }, { t: 'string', v: '"Cyberpunk"' }, { t: 'white', v: ',' }],
+      [{ t: 'type', v: '  passions' }, { t: 'white', v: ': [' }, { t: 'string', v: '"AI"' }, { t: 'white', v: ', ' }, { t: 'string', v: '"Systems"' }, { t: 'white', v: '],' }],
       [{ t: 'type', v: '  openToWork' }, { t: 'white', v: ': ' }, { t: 'keyword', v: 'true' }, { t: 'white', v: ',' }],
       [{ t: 'white', v: '};' }],
     ],
@@ -49,7 +44,7 @@ const SNIPPETS = [
 
 function TokenLine({ tokens }) {
   return (
-    <div className="leading-tight whitespace-pre truncate">
+    <div className="leading-relaxed whitespace-pre truncate">
       {tokens.map((tok, i) => (
         <span key={i} style={{ color: TOKEN[tok.t] ?? TOKEN.white }}>
           {tok.v}
@@ -59,114 +54,45 @@ function TokenLine({ tokens }) {
   );
 }
 
-function SquareSnippetCard({ snippet, delay }) {
-  const [visibleCount, setVisibleCount] = useState(0);
-  const [hasStarted, setHasStarted] = useState(false);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasStarted) setHasStarted(true);
-      },
-      { threshold: 0.15 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [hasStarted]);
-
-  useEffect(() => {
-    if (!hasStarted) return;
-    if (visibleCount >= snippet.lines.length) return;
-    const t = setTimeout(() => setVisibleCount(c => c + 1), 75);
-    return () => clearTimeout(t);
-  }, [hasStarted, visibleCount, snippet.lines.length]);
-
+function CodeCard({ snippet }) {
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
-      viewport={{ once: true }}
-      className="w-full max-w-[310px] xs:max-w-[325px] sm:max-w-[340px] md:max-w-[350px] aspect-square mx-auto flex flex-col"
-    >
-      <div
-        className="w-full h-full rounded-2xl border border-[#5A633A]/35 bg-gradient-to-b from-[#2A2E1B] via-[#212515] to-[#181B0F] flex flex-col overflow-hidden shadow-[0_12px_36px_rgba(42,47,27,0.2)] hover:border-[#5A633A]/60 transition-all duration-500 relative group"
-      >
-        {/* Subtle Cyber Corner Accents */}
-        <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-neon-cyan/50 pointer-events-none rounded-tl-2xl"></div>
-        <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-neon-cyan/50 pointer-events-none rounded-tr-2xl"></div>
-        <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-neon-cyan/50 pointer-events-none rounded-bl-2xl"></div>
-        <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-neon-cyan/50 pointer-events-none rounded-br-2xl"></div>
+    <div className="field-sheet p-6 md:p-8 flex flex-col justify-between min-w-0">
+      <div className="flex items-center justify-between pb-4 mb-5 border-b border-field-ink/20">
+        <span className="font-mono text-sm text-field-ink font-medium">
+          {snippet.filename}
+        </span>
+        <span className="text-xs text-field-ink/75 font-medium">
+          {snippet.lang}
+        </span>
+      </div>
 
-        {/* Header Bar */}
-        <div
-          className="flex items-center justify-between px-3.5 py-2.5 border-b border-neon-cyan/20 bg-white/[0.05]"
-        >
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-400 inline-block shadow-[0_0_6px_rgba(248,113,113,0.5)]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-300 inline-block shadow-[0_0_6px_rgba(252,211,77,0.5)]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-neon-cyan inline-block shadow-[0_0_6px_rgba(163,184,168,0.7)]" />
-            <span className="ml-2 font-mono text-[11px] text-neon-cyan/85 font-medium tracking-tight">
-              {snippet.filename}
-            </span>
-          </div>
-
-          <span
-            className="font-mono text-[9px] px-2 py-0.5 rounded-md bg-neon-cyan/15 border border-neon-cyan/30 text-neon-cyan font-semibold tracking-wider uppercase shadow-[0_0_8px_rgba(163,184,168,0.2)]"
-          >
-            {snippet.lang}
-          </span>
+      <div className="flex items-start gap-4 font-mono text-xs md:text-sm overflow-x-auto">
+        <div className="flex flex-col text-field-ink/45 select-none text-right min-w-[2ch] leading-relaxed">
+          {snippet.lines.map((_, idx) => (
+            <span key={idx}>{idx + 1}</span>
+          ))}
         </div>
 
-        {/* Code Content Area */}
-        <div className="flex-1 p-3.5 sm:p-4 flex items-center overflow-hidden">
-          <div className="w-full flex gap-3 font-mono text-[11px] sm:text-[12px]">
-            {/* Line Numbers */}
-            <div className="flex flex-col text-slate-400/75 font-mono select-none text-right min-w-[16px] space-y-1.5">
-              {snippet.lines.map((_, i) => (
-                <div key={i} className="leading-tight">{i + 1}</div>
-              ))}
-            </div>
-
-            {/* Code Lines */}
-            <div className="flex-1 flex flex-col space-y-1.5 overflow-hidden">
-              {snippet.lines.map((tokens, i) => (
-                <div
-                  key={i}
-                  style={{
-                    opacity: i < visibleCount ? 1 : 0,
-                    transition: 'opacity 0.15s ease',
-                  }}
-                >
-                  <TokenLine tokens={tokens} />
-                </div>
-              ))}
-
-              {/* Blinking cursor */}
-              {visibleCount < snippet.lines.length && (
-                <span className="inline-block w-1.5 h-3 bg-neon-cyan animate-pulse shadow-[0_0_8px_#A3B8A8]" />
-              )}
-            </div>
-          </div>
+        <div className="flex-1 min-w-0">
+          {snippet.lines.map((tokens, idx) => (
+            <TokenLine key={idx} tokens={tokens} />
+          ))}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
-export default function CodeSnippets() {
+const CodeSnippet = () => {
   return (
-    <section className="py-2 md:py-4">
-      <div className="max-w-4xl mx-auto px-0 sm:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 justify-items-center items-center">
-          <SquareSnippetCard snippet={SNIPPETS[0]} delay={0.1} />
-          <SquareSnippetCard snippet={SNIPPETS[1]} delay={0.25} />
-        </div>
+    <section id="code-snippet" className="py-12 md:py-16">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        {SNIPPETS.map((snippet) => (
+          <CodeCard key={snippet.id} snippet={snippet} />
+        ))}
       </div>
     </section>
   );
-}
+};
+
+export default CodeSnippet;

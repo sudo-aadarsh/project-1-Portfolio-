@@ -7,23 +7,30 @@ import CodeSnippet from './components/CodeSnippet';
 
 function App() {
   return (
-    <>
+    <div className="min-h-svh bg-paper text-ink">
       <Navbar />
-      <div className="min-h-screen selection:bg-neon-cyan/30 selection:text-neon-cyan">
-        <main className="container mx-auto px-4 md:px-6 space-y-6 md:space-y-12 py-8 md:py-16">
-          <Hero />
-          <CodeSnippet />
-          <About />
-          <Projects />
-          <Contact />
-        </main>
-        <footer className="py-12 text-center">
-          <div className="container mx-auto px-6 text-[#242817]/80 text-sm font-medium">
-            <p>© {new Date().getFullYear()} Aadarsh Jha. Built with passion & precision.</p>
-          </div>
-        </footer>
-      </div>
-    </>
+      <main className="container">
+        <Hero />
+        <CodeSnippet />
+        <About />
+        <Projects />
+        <Contact />
+      </main>
+      <footer className="container py-16 mt-24 border-t border-rule flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-muted">
+        <p>© {new Date().getFullYear()} Aadarsh Jha</p>
+        <div className="flex items-center gap-6">
+          <a href="mailto:jhaaadarsh2003@gmail.com" className="hover:text-mark transition-colors">
+            jhaaadarsh2003@gmail.com
+          </a>
+          <a href="https://github.com/sudo-aadarsh" target="_blank" rel="noopener noreferrer" className="hover:text-mark transition-colors">
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/aadarsh-jha-b87a6b26b/" target="_blank" rel="noopener noreferrer" className="hover:text-mark transition-colors">
+            LinkedIn
+          </a>
+        </div>
+      </footer>
+    </div>
   );
 }
 
