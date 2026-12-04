@@ -52,27 +52,6 @@ npm run build
 npm run preview
 ```
 
-## Project structure
-
-```text
-public/                 Static assets (icons, resume, profile photo)
-src/
-  assets/               Images and graphics
-  components/
-    Navbar.jsx          Floating navigation bar
-    Hero.jsx            Landing section and resume links
-    CodeSnippet.jsx     Syntax highlighted code card
-    About.jsx           Bio and skills grid
-    Projects.jsx        Project cards with GitHub sync and fallback data
-    Contact.jsx         Formspree contact form and social links
-  App.jsx               Page layout
-  index.css             Theme tokens and global styles
-  main.jsx              Entry point
-eslint.config.js        ESLint flat config
-vite.config.js          Vite config
-package.json            Scripts and dependencies
-```
-
 ## License
 
 [MIT](LICENSE)
