@@ -437,7 +437,7 @@ const FALLBACK_PROJECTS = [
   }
 ];
 
-const CACHE_KEY = 'sudo_aadarsh_repos_cache_v2';
+const CACHE_KEY = 'sudo_aadarsh_repos_cache_v3';
 
 const ProjectCard = ({ project, index }) => {
   const [imageError, setImageError] = useState(false);
@@ -564,7 +564,8 @@ const Projects = () => {
             title: config.title || repo.name.replace(/[-_]+/g, ' ').trim(),
             originalName: repo.name,
             category: config.category || repo.language || 'Software',
-            priority: config.priority !== undefined ? config.priority : 50,
+            priority: config.priority !== undefined ? config.priority : 0,
+            updatedAt: repo.updated_at ? new Date(repo.updated_at).getTime() : 0,
             description: config.description || repo.description || 'A passionate project built with modern technologies.',
             tags: [repo.language].filter(Boolean),
             github: repo.html_url,
@@ -573,7 +574,10 @@ const Projects = () => {
           };
         });
 
-        formattedProjects.sort((a, b) => a.priority - b.priority);
+        formattedProjects.sort((a, b) => {
+          if (a.priority !== b.priority) return a.priority - b.priority;
+          return b.updatedAt - a.updatedAt;
+        });
 
         if (isMounted && formattedProjects.length > 0) {
           setProjects(formattedProjects);
