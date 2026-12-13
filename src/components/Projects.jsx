@@ -2,6 +2,12 @@ import { useState, useEffect } from 'react';
 import { FaGithub, FaExternalLinkAlt, FaCode } from 'react-icons/fa';
 
 const PROJECT_CONFIG = {
+  'droneshowstudio': {
+    title: 'Drone Show Studio',
+    category: '3D & Simulation',
+    description: '3D drone swarm choreography studio with 8,100+ drones, photo/face morphing, music sync, and .skyc/.csv flight safety export.',
+    images: ['/drone-show-studio-1.jpg', '/drone-show-studio-2.jpg']
+  },
   'safetrailversion2': { 
     id: '1508739773434-c26b3d09e071', 
     title: 'SafeTrail v2', 
@@ -183,14 +189,15 @@ const getContextualImageId = (name, description = '', language = '') => {
 /* Curated offline & instant-display fallback projects guaranteeing the portfolio always renders */
 const FALLBACK_PROJECTS = [
   {
-    title: 'drone show studio',
+    title: 'Drone Show Studio',
     originalName: 'drone-show-studio',
-    category: 'Software',
-    description: 'A passionate project built with modern technologies.',
-    tags: ['JavaScript'],
+    category: '3D & Simulation',
+    description: '3D drone swarm choreography studio with 8,100+ drones, photo/face morphing, music sync, and .skyc/.csv flight safety export.',
+    tags: ['JavaScript', '3D', 'Simulation'],
     github: 'https://github.com/sudo-aadarsh/drone-show-studio',
     demo: 'https://github.com/sudo-aadarsh/drone-show-studio',
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=85&w=1200'
+    image: '/drone-show-studio-1.jpg',
+    images: ['/drone-show-studio-1.jpg', '/drone-show-studio-2.jpg']
   },
   {
     title: 'Threat Detection',
@@ -447,17 +454,20 @@ const FALLBACK_PROJECTS = [
   }
 ];
 
-const CACHE_KEY = 'sudo_aadarsh_repos_cache_v4';
+const CACHE_KEY = 'sudo_aadarsh_repos_cache_v5';
 
 const ProjectCard = ({ project, index }) => {
   const [imageError, setImageError] = useState(false);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const gallery = project.images && project.images.length > 0 ? project.images : (project.image ? [project.image] : []);
+  const currentImage = gallery[activeImageIndex] || project.image;
 
   return (
     <article className="bg-paper-2 rounded-card overflow-hidden flex flex-col h-full min-w-0">
       <div className="h-48 overflow-hidden relative bg-paper-3">
-        {project.image && !imageError ? (
+        {currentImage && !imageError ? (
           <img
-            src={project.image}
+            src={currentImage}
             alt={project.title}
             className="w-full h-full object-cover"
             loading={index === 0 ? 'eager' : 'lazy'}
@@ -468,6 +478,21 @@ const ProjectCard = ({ project, index }) => {
           <div className="w-full h-full flex flex-col items-start justify-end p-5 bg-paper-3">
             <FaCode size={20} className="text-muted mb-2" aria-hidden="true" />
             <h4 className="text-sm font-display font-bold text-ink line-clamp-1">{project.title}</h4>
+          </div>
+        )}
+        {gallery.length > 1 && !imageError && (
+          <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 bg-ink/70 backdrop-blur-xs px-2 py-1 rounded-full">
+            {gallery.map((_, imgIdx) => (
+              <button
+                key={imgIdx}
+                type="button"
+                aria-label={`View ${project.title} screenshot ${imgIdx + 1}`}
+                onClick={() => setActiveImageIndex(imgIdx)}
+                className={`w-2 h-2 rounded-full transition-colors cursor-pointer ${
+                  imgIdx === activeImageIndex ? 'bg-paper' : 'bg-paper/40 hover:bg-paper/70'
+                }`}
+              />
+            ))}
           </div>
         )}
       </div>
@@ -568,7 +593,7 @@ const Projects = () => {
           const normalizedKey = repo.name.toLowerCase().replace(/[^a-z0-9]/g, '');
           const config = PROJECT_CONFIG[normalizedKey] || PROJECT_CONFIG[repo.name.toLowerCase()] || {};
           const imageId = config.id || getContextualImageId(repo.name, repo.description, repo.language);
-          const imageUrl = `https://images.unsplash.com/photo-${imageId}?auto=format&fit=crop&q=85&w=1200`;
+          const imageUrl = (config.images && config.images[0]) || `https://images.unsplash.com/photo-${imageId}?auto=format&fit=crop&q=85&w=1200`;
 
           return {
             title: config.title || repo.name.replace(/[-_]+/g, ' ').trim(),
@@ -580,6 +605,7 @@ const Projects = () => {
             github: repo.html_url,
             demo: repo.homepage || repo.html_url,
             image: imageUrl,
+            images: config.images || [imageUrl],
           };
         });
 
