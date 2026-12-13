@@ -437,7 +437,7 @@ const FALLBACK_PROJECTS = [
   }
 ];
 
-const CACHE_KEY = 'sudo_aadarsh_repos_cache_v3';
+const CACHE_KEY = 'sudo_aadarsh_repos_cache_v4';
 
 const ProjectCard = ({ project, index }) => {
   const [imageError, setImageError] = useState(false);
@@ -535,7 +535,7 @@ const Projects = () => {
 
     const fetchRepos = async () => {
       try {
-        const response = await fetch('https://api.github.com/users/sudo-aadarsh/repos?sort=updated&per_page=100', {
+        const response = await fetch('https://api.github.com/users/sudo-aadarsh/repos?sort=created&direction=desc&per_page=100', {
           signal: controller.signal,
           headers: {
             'Accept': 'application/vnd.github.v3+json',
@@ -564,8 +564,7 @@ const Projects = () => {
             title: config.title || repo.name.replace(/[-_]+/g, ' ').trim(),
             originalName: repo.name,
             category: config.category || repo.language || 'Software',
-            priority: config.priority !== undefined ? config.priority : 0,
-            updatedAt: repo.updated_at ? new Date(repo.updated_at).getTime() : 0,
+            createdAt: repo.created_at ? new Date(repo.created_at).getTime() : 0,
             description: config.description || repo.description || 'A passionate project built with modern technologies.',
             tags: [repo.language].filter(Boolean),
             github: repo.html_url,
@@ -574,10 +573,7 @@ const Projects = () => {
           };
         });
 
-        formattedProjects.sort((a, b) => {
-          if (a.priority !== b.priority) return a.priority - b.priority;
-          return b.updatedAt - a.updatedAt;
-        });
+        formattedProjects.sort((a, b) => b.createdAt - a.createdAt);
 
         if (isMounted && formattedProjects.length > 0) {
           setProjects(formattedProjects);
