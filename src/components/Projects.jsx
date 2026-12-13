@@ -183,6 +183,38 @@ const getContextualImageId = (name, description = '', language = '') => {
 /* Curated offline & instant-display fallback projects guaranteeing the portfolio always renders */
 const FALLBACK_PROJECTS = [
   {
+    title: 'drone show studio',
+    originalName: 'drone-show-studio',
+    category: 'Software',
+    description: 'A passionate project built with modern technologies.',
+    tags: ['JavaScript'],
+    github: 'https://github.com/sudo-aadarsh/drone-show-studio',
+    demo: 'https://github.com/sudo-aadarsh/drone-show-studio',
+    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
+    title: 'Threat Detection',
+    originalName: 'Threat-Detection',
+    category: 'Cybersecurity',
+    priority: 18.8,
+    description: 'Security intelligence and automated threat detection system in Python.',
+    tags: ['Python', 'Cybersecurity', 'Threat Intel'],
+    github: 'https://github.com/sudo-aadarsh/Threat-Detection',
+    demo: 'https://github.com/sudo-aadarsh/Threat-Detection',
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
+    title: 'Tech Sandbox',
+    originalName: 'demo',
+    category: 'Experimentation',
+    priority: 99,
+    description: 'Rapid prototyping sandbox for experimenting with cutting-edge frontend patterns and libraries.',
+    tags: ['JavaScript', 'Prototyping', 'UI'],
+    github: 'https://github.com/sudo-aadarsh/demo',
+    demo: 'https://github.com/sudo-aadarsh/demo',
+    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
     title: 'SafeTrail v2',
     originalName: 'safetrail-version-2',
     category: 'Safety & IoT',
@@ -192,28 +224,6 @@ const FALLBACK_PROJECTS = [
     github: 'https://github.com/sudo-aadarsh/safetrail-version-2',
     demo: 'https://github.com/sudo-aadarsh/safetrail-version-2',
     image: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'SafeTrail',
-    originalName: 'safeTrail',
-    category: 'Safety & IoT',
-    priority: 1.5,
-    description: 'Smart Tourist Safety Monitoring System with GPS tracking and alert mechanisms.',
-    tags: ['Python', 'GPS', 'Safety'],
-    github: 'https://github.com/sudo-aadarsh/safeTrail',
-    demo: 'https://github.com/sudo-aadarsh/safeTrail',
-    image: 'https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'NetWatch',
-    originalName: 'netwatch',
-    category: 'Networking & 3D',
-    priority: 2,
-    description: 'Real-time BGP internet traffic visualizer on a Three.js 3D globe with latency anomaly detection.',
-    tags: ['JavaScript', 'Three.js', 'BGP'],
-    github: 'https://github.com/sudo-aadarsh/netwatch',
-    demo: 'https://netwatch-live.vercel.app/',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=85&w=1200'
   },
   {
     title: 'Recall AI',
@@ -227,72 +237,6 @@ const FALLBACK_PROJECTS = [
     image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&q=85&w=1200'
   },
   {
-    title: 'Drop Sh',
-    originalName: 'Drop-sh',
-    category: 'Cloud & Sharing',
-    priority: 4,
-    description: 'Instant, encrypted peer-to-peer file sharing web application with zero friction.',
-    tags: ['HTML', 'WebRTC', 'P2P'],
-    github: 'https://github.com/sudo-aadarsh/Drop-sh',
-    demo: 'https://sh-drop.pages.dev/',
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'MovieHub',
-    originalName: 'movieHub',
-    category: 'Full Stack & Media',
-    priority: 5,
-    description: 'Cinematic Netflix-style movie streaming platform with TMDB metadata sync and multi-source streaming.',
-    tags: ['TypeScript', 'React', 'Tailwind'],
-    github: 'https://github.com/sudo-aadarsh/movieHub',
-    demo: 'https://github.com/sudo-aadarsh/movieHub',
-    image: 'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'WebSecure Scanner',
-    originalName: 'WebSecure',
-    category: 'Cybersecurity',
-    priority: 6,
-    description: 'Cloud-native DAST SaaS platform automating vulnerability discovery and AI false-positive filtering.',
-    tags: ['JavaScript', 'Security', 'DAST'],
-    github: 'https://github.com/sudo-aadarsh/WebSecure',
-    demo: 'https://github.com/sudo-aadarsh/WebSecure',
-    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'Developer Portfolio',
-    originalName: 'project-1-Portfolio-',
-    category: 'Frontend & UI/UX',
-    priority: 7,
-    description: 'Sleek, reactive developer portfolio built with React 19, Vite, Tailwind CSS, and Framer Motion.',
-    tags: ['JavaScript', 'React', 'Tailwind'],
-    github: 'https://github.com/sudo-aadarsh/project-1-Portfolio-',
-    demo: 'https://sudo-aadarsh.netlify.app/',
-    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'AgriChain',
-    originalName: 'AgriChain',
-    category: 'Web3 & Blockchain',
-    priority: 8,
-    description: 'Track agricultural produce from farm to consumer on Polygon blockchain with anti-fraud verification.',
-    tags: ['JavaScript', 'Blockchain', 'Polygon'],
-    github: 'https://github.com/sudo-aadarsh/AgriChain',
-    demo: 'https://github.com/sudo-aadarsh/AgriChain',
-    image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'Code DNA',
-    originalName: 'code_DNA',
-    category: 'Algorithms & AI',
-    priority: 9,
-    description: 'Genetic programming evolutionary engine producing symbolic regression programs through natural selection.',
-    tags: ['Python', 'AI', 'Genetics'],
-    github: 'https://github.com/sudo-aadarsh/code_DNA',
-    demo: 'https://github.com/sudo-aadarsh/code_DNA',
-    image: 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
     title: 'Slack Simulink Agent',
     originalName: 'slack_simulator_agent',
     category: 'Simulation & Bots',
@@ -304,48 +248,15 @@ const FALLBACK_PROJECTS = [
     image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=85&w=1200'
   },
   {
-    title: 'Research Collab Hub',
-    originalName: 'Research-Collab-Hub',
-    category: 'AI & Research',
-    priority: 11,
-    description: 'Collaborative research paper and resource workspace powered by Groq-accelerated AI models.',
-    tags: ['JavaScript', 'AI', 'Groq'],
-    github: 'https://github.com/sudo-aadarsh/Research-Collab-Hub',
-    demo: 'https://github.com/sudo-aadarsh/Research-Collab-Hub',
-    image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'DineView AR',
-    originalName: 'DineView',
-    category: 'Augmented Reality',
-    priority: 12,
-    description: 'Contactless QR restaurant ordering web application featuring interactive 3D AR menu previews.',
-    tags: ['TypeScript', 'AR', 'WebXR'],
-    github: 'https://github.com/sudo-aadarsh/DineView',
-    demo: 'https://github.com/sudo-aadarsh/DineView',
-    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'ExamSeat',
-    originalName: 'ExamSeat',
-    category: 'Systems & EdTech',
-    priority: 13,
-    description: 'Automated algorithm allocating conflict-free exam hall seating arrangements for academic institutions.',
-    tags: ['JavaScript', 'Algorithms', 'EdTech'],
-    github: 'https://github.com/sudo-aadarsh/ExamSeat',
-    demo: 'https://github.com/sudo-aadarsh/ExamSeat',
-    image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'YouTube Automation',
-    originalName: 'Yt-automation',
-    category: 'Automation & Media',
-    priority: 14,
-    description: 'High-throughput automated video publishing and scheduling pipeline for YouTube channels.',
-    tags: ['Python', 'Automation', 'YouTube'],
-    github: 'https://github.com/sudo-aadarsh/Yt-automation',
-    demo: 'https://github.com/sudo-aadarsh/Yt-automation',
-    image: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=85&w=1200'
+    title: 'Pull Shark',
+    originalName: 'pull-shark',
+    category: 'Open Source',
+    priority: 21,
+    description: 'GitHub achievements, pull request workflows, and automation tooling.',
+    tags: ['JavaScript', 'Git', 'Open Source'],
+    github: 'https://github.com/sudo-aadarsh/pull-shark',
+    demo: 'https://github.com/sudo-aadarsh/pull-shark',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=85&w=1200'
   },
   {
     title: 'YouTube Automation v2',
@@ -356,6 +267,17 @@ const FALLBACK_PROJECTS = [
     tags: ['Python', 'Automation', 'Analytics'],
     github: 'https://github.com/sudo-aadarsh/Yt-automation2',
     demo: 'https://github.com/sudo-aadarsh/Yt-automation2',
+    image: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
+    title: 'YouTube Automation',
+    originalName: 'Yt-automation',
+    category: 'Automation & Media',
+    priority: 14,
+    description: 'High-throughput automated video publishing and scheduling pipeline for YouTube channels.',
+    tags: ['Python', 'Automation', 'YouTube'],
+    github: 'https://github.com/sudo-aadarsh/Yt-automation',
+    demo: 'https://github.com/sudo-aadarsh/Yt-automation',
     image: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=85&w=1200'
   },
   {
@@ -370,6 +292,83 @@ const FALLBACK_PROJECTS = [
     image: 'https://images.unsplash.com/photo-1611944212129-29977ae1398c?auto=format&fit=crop&q=85&w=1200'
   },
   {
+    title: 'MovieHub',
+    originalName: 'movieHub',
+    category: 'Full Stack & Media',
+    priority: 5,
+    description: 'Cinematic Netflix-style movie streaming platform with TMDB metadata sync and multi-source streaming.',
+    tags: ['TypeScript', 'React', 'Tailwind'],
+    github: 'https://github.com/sudo-aadarsh/movieHub',
+    demo: 'https://github.com/sudo-aadarsh/movieHub',
+    image: 'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
+    title: 'Research Collab Hub',
+    originalName: 'Research-Collab-Hub',
+    category: 'AI & Research',
+    priority: 11,
+    description: 'Collaborative research paper and resource workspace powered by Groq-accelerated AI models.',
+    tags: ['JavaScript', 'AI', 'Groq'],
+    github: 'https://github.com/sudo-aadarsh/Research-Collab-Hub',
+    demo: 'https://github.com/sudo-aadarsh/Research-Collab-Hub',
+    image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
+    title: 'WebSecure Scanner',
+    originalName: 'WebSecure',
+    category: 'Cybersecurity',
+    priority: 6,
+    description: 'Cloud-native DAST SaaS platform automating vulnerability discovery and AI false-positive filtering.',
+    tags: ['JavaScript', 'Security', 'DAST'],
+    github: 'https://github.com/sudo-aadarsh/WebSecure',
+    demo: 'https://github.com/sudo-aadarsh/WebSecure',
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
+    title: 'SafeTrail',
+    originalName: 'safeTrail',
+    category: 'Safety & IoT',
+    priority: 1.5,
+    description: 'Smart Tourist Safety Monitoring System with GPS tracking and alert mechanisms.',
+    tags: ['Python', 'GPS', 'Safety'],
+    github: 'https://github.com/sudo-aadarsh/safeTrail',
+    demo: 'https://github.com/sudo-aadarsh/safeTrail',
+    image: 'https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
+    title: 'ExamSeat',
+    originalName: 'ExamSeat',
+    category: 'Systems & EdTech',
+    priority: 13,
+    description: 'Automated algorithm allocating conflict-free exam hall seating arrangements for academic institutions.',
+    tags: ['JavaScript', 'Algorithms', 'EdTech'],
+    github: 'https://github.com/sudo-aadarsh/ExamSeat',
+    demo: 'https://github.com/sudo-aadarsh/ExamSeat',
+    image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
+    title: 'AgriChain',
+    originalName: 'AgriChain',
+    category: 'Web3 & Blockchain',
+    priority: 8,
+    description: 'Track agricultural produce from farm to consumer on Polygon blockchain with anti-fraud verification.',
+    tags: ['JavaScript', 'Blockchain', 'Polygon'],
+    github: 'https://github.com/sudo-aadarsh/AgriChain',
+    demo: 'https://github.com/sudo-aadarsh/AgriChain',
+    image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
+    title: 'Drop Sh',
+    originalName: 'Drop-sh',
+    category: 'Cloud & Sharing',
+    priority: 4,
+    description: 'Instant, encrypted peer-to-peer file sharing web application with zero friction.',
+    tags: ['HTML', 'WebRTC', 'P2P'],
+    github: 'https://github.com/sudo-aadarsh/Drop-sh',
+    demo: 'https://sh-drop.pages.dev/',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
     title: 'Something For You',
     originalName: 'SomethingForYou',
     category: 'Interactive Web',
@@ -379,6 +378,39 @@ const FALLBACK_PROJECTS = [
     github: 'https://github.com/sudo-aadarsh/SomethingForYou',
     demo: 'https://sudo-aadarsh.github.io/SomethingForYou/',
     image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
+    title: 'Code DNA',
+    originalName: 'code_DNA',
+    category: 'Algorithms & AI',
+    priority: 9,
+    description: 'Genetic programming evolutionary engine producing symbolic regression programs through natural selection.',
+    tags: ['Python', 'AI', 'Genetics'],
+    github: 'https://github.com/sudo-aadarsh/code_DNA',
+    demo: 'https://github.com/sudo-aadarsh/code_DNA',
+    image: 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
+    title: 'NetWatch',
+    originalName: 'netwatch',
+    category: 'Networking & 3D',
+    priority: 2,
+    description: 'Real-time BGP internet traffic visualizer on a Three.js 3D globe with latency anomaly detection.',
+    tags: ['JavaScript', 'Three.js', 'BGP'],
+    github: 'https://github.com/sudo-aadarsh/netwatch',
+    demo: 'https://netwatch-live.vercel.app/',
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
+    title: 'DineView AR',
+    originalName: 'DineView',
+    category: 'Augmented Reality',
+    priority: 12,
+    description: 'Contactless QR restaurant ordering web application featuring interactive 3D AR menu previews.',
+    tags: ['TypeScript', 'AR', 'WebXR'],
+    github: 'https://github.com/sudo-aadarsh/DineView',
+    demo: 'https://github.com/sudo-aadarsh/DineView',
+    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=85&w=1200'
   },
   {
     title: 'Campus Safety',
@@ -392,6 +424,17 @@ const FALLBACK_PROJECTS = [
     image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=85&w=1200'
   },
   {
+    title: 'Developer Portfolio',
+    originalName: 'project-1-Portfolio-',
+    category: 'Frontend & UI/UX',
+    priority: 7,
+    description: 'Sleek, reactive developer portfolio built with React 19, Vite, Tailwind CSS, and Framer Motion.',
+    tags: ['JavaScript', 'React', 'Tailwind'],
+    github: 'https://github.com/sudo-aadarsh/project-1-Portfolio-',
+    demo: 'https://sudo-aadarsh.netlify.app/',
+    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=85&w=1200'
+  },
+  {
     title: 'SuperDash',
     originalName: 'superdash',
     category: 'AI & Automation',
@@ -401,39 +444,6 @@ const FALLBACK_PROJECTS = [
     github: 'https://github.com/sudo-aadarsh/superdash',
     demo: 'https://github.com/sudo-aadarsh/superdash',
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'Threat Detection',
-    originalName: 'Threat-Detection',
-    category: 'Cybersecurity',
-    priority: 18.8,
-    description: 'Security intelligence and automated threat detection system in Python.',
-    tags: ['Python', 'Cybersecurity', 'Threat Intel'],
-    github: 'https://github.com/sudo-aadarsh/Threat-Detection',
-    demo: 'https://github.com/sudo-aadarsh/Threat-Detection',
-    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'Pull Shark',
-    originalName: 'pull-shark',
-    category: 'Open Source',
-    priority: 21,
-    description: 'GitHub achievements, pull request workflows, and automation tooling.',
-    tags: ['JavaScript', 'Git', 'Open Source'],
-    github: 'https://github.com/sudo-aadarsh/pull-shark',
-    demo: 'https://github.com/sudo-aadarsh/pull-shark',
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=85&w=1200'
-  },
-  {
-    title: 'Tech Sandbox',
-    originalName: 'demo',
-    category: 'Experimentation',
-    priority: 99,
-    description: 'Rapid prototyping sandbox for experimenting with cutting-edge frontend patterns and libraries.',
-    tags: ['JavaScript', 'Prototyping', 'UI'],
-    github: 'https://github.com/sudo-aadarsh/demo',
-    demo: 'https://github.com/sudo-aadarsh/demo',
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=85&w=1200'
   }
 ];
 
